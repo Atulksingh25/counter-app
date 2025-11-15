@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counter App</title>
+<style>
+  body {
+    font-family: Arial;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  h1 { font-size: 50px; }
+  button {
+    margin: 5px;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <h1 id="count">0</h1>
+  <div>
+    <button id="decrease">-</button>
+    <button id="reset">Reset</button>
+    <button id="increase">+</button>
+  </div>
+
+  <script>
+    // count value ko store karne ke liye variable
+    let count = 0;
+
+    // DOM elements ko access karna
+    const countDisplay = document.getElementById('count');
+    const decreaseBtn = document.getElementById('decrease');
+    const increaseBtn = document.getElementById('increase');
+    const resetBtn = document.getElementById('reset');
+
+    // Decrease button click hone par
+    decreaseBtn.addEventListener('click', () => {
+      count--;
+      countDisplay.textContent = count;
+    });
+
+    // Increase button click hone par
+    increaseBtn.addEventListener('click', () => {
+      count++;
+      countDisplay.textContent = count;
+    });
+
+    // Reset button click hone par
+    resetBtn.addEventListener('click', () => {
+      count = 0;
+      countDisplay.textContent = count;
+    });
+  </script>
+</body>
+</html>
